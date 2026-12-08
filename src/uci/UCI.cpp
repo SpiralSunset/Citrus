@@ -117,6 +117,7 @@ void UCI::handle_go(std::istringstream &iss) {
 			} else if (token == "movetime") {
 				settings.finite_time = true;
 				settings.movetime = param;
+				settings.depth = 9999; // Practically infinite depth
 			} else if (token == "depth") {
 				settings.depth = param;
 			} else if (token == "nodes") {
@@ -149,7 +150,7 @@ void UCI::run() {
 	
 	while (std::getline(std::cin, input)) {
 		if (input == "uci") {
-			std::cout << "id name Citrus InDev\n";
+			std::cout << "id name Citrus v1.0.0\n";
 			std::cout << "id author Joseph Witte\n";
 			std::cout << "uciok" << std::endl;
 
