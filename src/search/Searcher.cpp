@@ -240,10 +240,6 @@ Searcher::SearchResult Searcher::negamax(Position &pos, int depth, int ply, int 
 			
 			SearchResult result = negamax(pos, depth-1, ply+1, -beta, -alpha);
 			result.score = -result.score;
-
-			if (move.move_type() == Move::MoveType::Quiet) {
-				quiet_list.add(move);
-			}
 						
 			if (result.score > max) {
 				max = result.score;
@@ -272,6 +268,10 @@ Searcher::SearchResult Searcher::negamax(Position &pos, int depth, int ply, int 
 					}
 				}
 				break;
+			}
+			
+			if (move.move_type() == Move::MoveType::Quiet) {
+				quiet_list.add(move);
 			}
 		}
 		

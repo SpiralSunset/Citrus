@@ -2,5 +2,7 @@ build/
 docs/
 libs/
 test/
+build-musl/
+build-windows/
 
 *.geany
